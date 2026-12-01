@@ -1,13 +1,12 @@
 ---
 name: mact-petition-section-161-solatium-hit-and-run-draft
 description: Draft a Claim Petition under Section 161 of the Motor Vehicles Act 1988 (read with the Solatium Scheme notified by the Central Government, as amended post-2019) for compensation from the Solatium Fund for a hit-and-run accident — accident caused by an unidentified / untraced / unidentifiable motor vehicle. Encodes the Solatium Fund administration framework, the post-2019 quantum revision (verify current notification — typically ₹2,00,000 for death and ₹50,000 for grievous hurt), the FIR + police-investigation registration requirement, and the role of the Claims Enquiry Officer / authority designated under the Solatium Scheme. Auto-fires on "draft hit-and-run solatium claim", "draft Section 161 MV Act claim", "draft solatium fund claim", "draft hit and run motor accident".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, list_states, get_state_exemplar, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # MACT Section 161 Solatium Fund / Hit-and-Run Claim Petition Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends `_mact_drafting_base` and `_drafting_common` (both loaded via `get_pleading_base()`).
 
 ## Case-type metadata
 
@@ -43,12 +42,12 @@ accompanying_applications:
   - "I.A. for urgent listing where the Claimants are in immediate financial distress"
   - "I.A. for issue of notice to the General Insurance Council / designated administering authority"
 court_fee: "Per the State Court-Fees Act — typically the same nominal slab as a Section 166 petition; pull from state-config.md."
-limitation_note: "No limitation bar (Section 166(3) repealed). The Solatium Scheme may prescribe its own time-window for application before the designated authority — verify against the current Scheme notification."
+limitation_note: "Verify the time-window prescribed under the current Central Government Solatium Scheme notification before filing, as well as the post-1 April 2022 six-month Section 166(3) limitation if the claim is before MACT."
 ```
 
 ## Solatium Scheme administration note
 
-The Solatium Fund is administered by the General Insurance Council under the Solatium Scheme notified by the Central Government under Section 161 MV Act. The scheme prescribes the application form, the verification by the Claims Enquiry Officer, and the disbursement mechanism. The post-2019 amendment to Section 161 has increased the quantum substantially over the pre-2019 figures; the Drafter pulls the current notification figure from `laws/solatium-scheme-notification.pdf` (user-supplied) and applies it. Verify before filing — Solatium Scheme notifications are revised from time to time.
+The Solatium Fund is administered by the General Insurance Council under the Solatium Scheme notified by the Central Government under Section 161 MV Act. The scheme prescribes the application form, the verification by the Claims Enquiry Officer, and the disbursement mechanism. The post-2019 amendment to Section 161 has increased the quantum substantially over the pre-2019 figures; the Drafter pulls the current notification figure from `laws/solatium-scheme-notification.pdf` (if user-supplied) or leaves a `[VERIFY NOTIFICATION QUANTUM]` marker. Verify before filing — Solatium Scheme notifications are revised from time to time.
 
 ## Statute-currency check (Verifier surface)
 

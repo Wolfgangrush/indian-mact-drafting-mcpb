@@ -23,7 +23,7 @@ state_stamp_act: "Indian Stamp Act 1899 as amended by West Bengal"
 state_revenue_recovery_act: "Bengal Public Demands Recovery Act 1913"
 
 tabular_particulars_schedule: |
-  West Bengal MACT Tabular Particulars block — to be verified against current WB MV Rules schedule and bench practice at Kolkata / Howrah / Asansol / Siliguri MACT. Common 22-item base.
+  Fallback: Format falls back to the base 24-item Form 54 CMVR 1989 list in `_mact_drafting_base/SKILL.md` until a verbatim WB MV Rules schedule is contributed. Verify against current WB MV Rules schedule and bench practice at Kolkata / Howrah / Asansol / Siliguri MACT before filing.
 
 vakalatnama_format: |
   Bar Council of West Bengal standard vakalatnama

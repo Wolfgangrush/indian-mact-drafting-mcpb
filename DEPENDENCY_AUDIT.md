@@ -14,7 +14,8 @@ Every plugin in this family declares the same Python-side dependency in its `pyp
 
 | Dependency | Pin | Latest on PyPI (2026-06-01) | Status |
 |---|---|---|---|
-| `mcp[cli]` | `>=1.0.0` | `1.27.2` (released 2026-05-29) | ✅ Supported. The `>=1.0.0` floor admits all 1.x releases; `uv` resolves to the latest at install. No CVE-flagged versions in the 1.x line as of audit date. |
+| `mcp[cli]` | `>=1.0.0,<2` | `1.27.2` (released 2026-05-29) | ✅ Supported. The `>=1.0.0,<2` pin admits all 1.x releases while excluding breaking 2.x API changes; `uv` resolves to the latest 1.x at install. No CVE-flagged versions in the 1.x line as of audit date. |
+| `python-docx` | `>=1.0.0` | `1.1.2` | ✅ Supported. Used by `save_draft_as_docx` (`fix_docx_tables.py`) and `build_reference_docx.py` for table layout and style formatting. |
 
 All plugins use the same `uv` server runtime declared in `manifest.json`:
 
@@ -62,7 +63,7 @@ Report findings (or stale audit) to **wolfgangrush@gmail.com** with subject line
 All 14 plugins declare the identical Python dependency set:
 
 ```toml
-dependencies = ["mcp[cli]>=1.0.0"]
+dependencies = ["mcp[cli]>=1.0.0,<2", "python-docx>=1.0.0"]
 ```
 
 Verified across:

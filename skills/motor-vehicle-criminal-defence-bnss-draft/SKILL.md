@@ -1,13 +1,12 @@
 ---
 name: motor-vehicle-criminal-defence-bnss-draft
 description: Draft defence pleadings in a rash / negligent-driving prosecution arising from a motor-vehicle accident, under the Bharatiya Nyaya Sanhita 2023 (Section 281 rash driving — successor to IPC 279; Section 282 endangering personal safety by negligence — successor to IPC 336; Section 283 obstructing public way — successor to IPC 283; Section 106 causing death by negligence — successor to IPC 304A) and the Bharatiya Nagarik Suraksha Sanhita 2023 (procedural framework — bail / charge / trial / sentence). Also engages the cognate MV Act offences (Sections 184 driving dangerously, 185 drunken driving, 186 unfit driving, 187 offences relating to accidents, 188 — 190 vehicle-condition offences). Encodes bail application, discharge / quashing application, written statement to charge, trial defence strategy, and sentence-mitigation submissions. Auto-fires on "draft BNSS rash driving defence", "draft Section 281 BNS defence", "draft Section 106 BNS defence", "draft motor accident criminal defence".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, list_states, get_state_exemplar, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # Motor-Vehicle Criminal Defence (BNSS 2023) Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends `_mact_drafting_base` and `_drafting_common` (both loaded via `get_pleading_base()`).
 
 ## Case-type metadata
 
@@ -60,8 +59,8 @@ The Verifier flags the IPC → BNS transition rigorously:
 | Section 279 (rash driving on public way) | Section 281 |
 | Section 304A (causing death by negligence) | Section 106 |
 | Section 336 (endangering personal safety by negligence) | Section 282 |
-| Section 337 (causing hurt by negligence) | verify current BNS numbering |
-| Section 338 (causing grievous hurt by negligence) | verify current BNS numbering |
+| Section 337 (causing hurt by negligence) | Section 125(a) (verify against BNS 2023 text before filing) |
+| Section 338 (causing grievous hurt by negligence) | Section 125(b) (verify against BNS 2023 text before filing) |
 | Section 283 (obstructing public way) | Section 283 (numbering retained) |
 
 Note on Section 106 BNS: the contested sub-section relating to hit-and-run liability of the driver who fails to report the accident has been the subject of post-enactment notifications and operational deferral. The Drafter / Verifier should verify the current operative form before pleading or before raising a defence on its applicability.
@@ -73,12 +72,12 @@ Note on Section 106 BNS: the contested sub-section relating to hit-and-run liabi
 
 ## Cognate MV Act offences
 
-For motor-accident prosecutions, the cognate MV Act offences often run alongside the BNS charges:
+For motor-accident prosecutions, the cognate MV Act offences often run alongside the BNS charges (penalties under Sections 184–187 were substantially enhanced by the Motor Vehicles (Amendment) Act, 2019 — verify current statutory imprisonment terms, fine ranges, repeat-offence enhancements, and applicable State compounding schedules before filing):
 
-- **Section 184** — driving dangerously (max 6 months / ₹1,000)
-- **Section 185** — driving under influence of drink / drugs (max 6 months / ₹2,000; enhanced for repeat)
-- **Section 186** — driving when mentally or physically unfit (max ₹200)
-- **Section 187** — offences relating to accidents (failure to report accident / failure to stop) (max 3 months / ₹500)
+- **Section 184** — driving dangerously (enhanced post-2019 imprisonment and fine for first and subsequent offences — verify current MV Act text)
+- **Section 185** — driving by a drunken person or by a person under the influence of drugs (enhanced post-2019 imprisonment and fine for first and subsequent offences — verify current MV Act text)
+- **Section 186** — driving when mentally or physically unfit to drive (enhanced post-2019 fine for first and subsequent offences — verify current MV Act text)
+- **Section 187** — punishment for offences relating to accident (failure to report / stop / secure medical aid — enhanced post-2019 imprisonment and fine — verify current MV Act text)
 - **Section 188** — abetment of certain offences
 - **Section 189** — racing and trials of speed
 - **Section 190** — using vehicle in unsafe condition / emitting smoke / excessive noise / etc.

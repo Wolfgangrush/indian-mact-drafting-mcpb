@@ -1,13 +1,12 @@
 ---
 name: mact-interim-compensation-application-draft
 description: Draft an interim compensation application before the Motor Accident Claims Tribunal pending final award in a Section 166 / 164 / 161 / 147 claim petition. The erstwhile Section 140 no-fault interim compensation has been subsumed under the post-2019 Section 164 structured-formula scheme; this application invokes the Tribunal's procedural power under Section 169 MV Act and the Tribunal's own Procedure Rules to grant interim relief pending final award (for ongoing medical expenses, funeral expenses, immediate dependency). Encodes the urgency-grounds + prima-facie-liability + quantum-of-interim framework. Auto-fires on "draft interim compensation application", "draft interim relief MACT", "draft MACT interim disbursement".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, list_states, get_state_exemplar, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # MACT Interim Compensation Application Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends `_mact_drafting_base` and `_drafting_common` (both loaded via `get_pleading_base()`).
 
 ## Case-type metadata
 

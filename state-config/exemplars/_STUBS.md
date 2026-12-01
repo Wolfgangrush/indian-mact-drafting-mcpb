@@ -2,9 +2,9 @@
 
 The 8 exemplars in this folder (Maharashtra · Karnataka · Tamil Nadu · Kerala · Delhi · Uttar Pradesh · West Bengal · Gujarat) provide a starting point for the major MACT-volume jurisdictions. Of these, only **Maharashtra is deep-validated by the author's direct practice**; the other 7 are researched-not-validated and await community confirmation.
 
-The following States and Union Territories are **stub-states** for v0.1.0-alpha — no exemplar file is shipped, and community contribution is invited via GitHub Issue / Pull Request. To contribute a State exemplar, copy `state-config/state-config-template.md`, fill in the values for the State, and submit a PR (or open an Issue with the filled YAML for the maintainer to commit).
+The following States and Union Territories are **stub-states** for v0.1.8 — no exemplar file is shipped, and community contribution is invited via GitHub Issue / Pull Request. To contribute a State exemplar, copy `state-config/state-config-template.md`, fill in the values for the State, and submit a PR (or open an Issue with the filled YAML for the maintainer to commit).
 
-## Stub States / UTs (v0.1.0-alpha)
+## Stub States / UTs (v0.1.8)
 
 1. Andhra Pradesh
 2. Telangana

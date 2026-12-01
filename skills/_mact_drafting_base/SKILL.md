@@ -1,12 +1,11 @@
 ---
 name: _mact_drafting_base
-description: Universal Indian MACT pleading skeleton. Shared base for all 10 case-type drafting skills in the indian-mact-drafting plugin. Holds the standard structure (Cause Title -> Parties block -> Statutory Opening -> Preamble -> Tabular Particulars per State MV Rules / Form 54 CMVR 1989 -> Description of the Accident -> Negligence Grounds -> Quantum Grounds with stepwise Sarla Verma + Pranay Sethi computation -> Prayer -> Verification -> Affidavit-in-support -> Index -> List of Documents -> accompanying applications). Extends `_drafting_common` with MV-Act-specific multiplier doctrine + State MV Rules variation envelope. NOT invoked directly — extended by every case-type skill in this plugin.
-allowed-tools: Read
+description: Universal Indian MACT pleading skeleton. Shared base for all 10 case-type drafting skills in the indian-mact-drafting plugin. Holds the standard structure (Cause Title -> Parties block -> Statutory Opening -> Preamble -> Tabular Particulars per State MV Rules / Form 54 CMVR 1989 -> Description of the Accident -> Negligence Grounds -> Quantum Grounds with stepwise Sarla Verma + Pranay Sethi computation -> Prayer -> Verification -> Affidavit-in-support -> Index -> List of Documents -> accompanying applications). Extends `_drafting_common` with MV-Act-specific multiplier doctrine + State MV Rules variation envelope. NOT invoked directly — loaded via get_pleading_base().
 ---
 
 # `_mact_drafting_base` — universal Indian MACT pleading skeleton
 
-This base skill defines the **structural shape** of any motor-accident-claim or motor-vehicle-litigation pleading drafted by the plugin. Case-type skills extend this base with case-type-specific statutory openings, tabular-particulars line-items, negligence grounds, quantum-grounds framework, prayer clauses, and accompanying applications. Extends `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`.
+This base skill defines the **structural shape** of any motor-accident-claim or motor-vehicle-litigation pleading drafted by the plugin. Case-type skills extend this base with case-type-specific statutory openings, tabular-particulars line-items, negligence grounds, quantum-grounds framework, prayer clauses, and accompanying applications. Extends `_drafting_common` (both loaded via `get_pleading_base()`).
 
 ## Universal skeleton
 
@@ -53,7 +52,7 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
    20.  Total compensation claimed
    21.  Interest claimed (% per annum from date of)
    22.  Court fee paid
-   23.  Application for condonation of delay (legacy item — Section 166(3) repealed 1994)
+   23.  Application for condonation of delay (where applicable under Section 166(3) — six-month limit re-inserted w.e.f. 1 April 2022)
    24.  Any other particular required by the State MV Rules)
 
 5. DESCRIPTION OF THE ACCIDENT (numbered narrative paragraphs)
@@ -82,9 +81,7 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
    5.9 Family composition and dependency (refer Exhibit / Annexure M
        — relationship certificate; legal-heir certificate).
    5.10 Cause of action for the present pleading.
-   5.11 Limitation note — for post-1994 accidents, no limitation bar
-        under Section 166(3) (repealed by the Motor Vehicles
-        (Amendment) Act 1994 with effect from 14 November 1994).
+   5.11 Limitation note — distinguish accident-date era: (a) on/after 1 April 2022, re-inserted Section 166(3) (Act 32 of 2019 s.53, w.e.f. 1-4-2022) mandates filing within six months of the accident ("No application for compensation shall be entertained unless it is made within six months of the occurrence of the accident" — verify current SC/HC rulings on condonation before filing); (b) 14 November 1994 to 31 March 2022, Section 166(3) stood omitted by the 1994 Amendment; (c) pre-14 November 1994, original six-month limit applied.
    5.12 Territorial jurisdiction under Section 166(2) MV Act — the
         Tribunal has jurisdiction as (a) the accident occurred within
         the local limits / (b) the Claimants reside within the local
@@ -166,7 +163,8 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
                                        [Lead Claimant]
 
     Solemnly affirmed before me on solemn affirmation under the
-    Bharatiya Sakshya Adhiniyam 2023.
+    Oaths Act 1969 (read with Order XIX of the Code of Civil
+    Procedure 1908; verify governing State/Tribunal affirmation text).
 
                                        [Notary Public / Oath
                                         Commissioner / Tribunal
@@ -206,8 +204,10 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
     attachment of the offending vehicle pending insurer's admission of
     liability / urgent listing / substituted service on the absconding
     driver / appointment of natural guardian of minor claimants /
-    condonation of delay (only where a pre-1994 accident engages the
-    repealed Section 166(3) bar).)
+    condonation of delay (where a post-1 April 2022 accident claim is
+    filed beyond six months under re-inserted Section 166(3) — verify
+    condonation availability — or where a pre-14 November 1994 fact-matrix
+    engages the earlier Section 166(3) bar).)
 ```
 
 ## Statute references the plugin handles
@@ -239,24 +239,24 @@ The `state-config.md` file in the case folder (copied from `state-config/exempla
 
 - State name + local language of pleadings
 - State Motor Vehicles Rules reference
-- State-specific Tabular Particulars schedule (the 22-to-24-item table varies by State — pull the State's schedule verbatim into the format-shell)
+- State-specific Tabular Particulars schedule (where a State exemplar does not yet include a verbatim State MV Rules schedule, Format falls back to the base 24-item Form 54 CMVR 1989 list above and flags the advocate to verify local State MV Rules before filing)
 - State Court-Fees Act + Stamp Act
 - State-specific MACT Procedure Rules
 - Bench-specific filing-counter conventions (annexure markers / index format / verification format)
 
-The Format agent pulls the State-specific schedule into `format-shell.md` so the Drafter's Tabular Particulars block matches the bench's expectation at the filing counter.
+The Format agent pulls the State-specific schedule (or Form 54 fallback) into `format-shell.md` so the Drafter's Tabular Particulars block matches the bench's expectation at the filing counter.
 
 
 ---
 
 ## v0.2.1 RENDER DISCIPLINE (load-bearing — Drafter must follow)
 
-**Pandoc + reference.docx + post-pandoc fix script.** The Drafter writes Markdown using the heading discipline below. Pandoc converts the Markdown to `.docx` using the SHIPPED reference.docx at `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/reference.docx` — pre-customised with locked Word styles matching the filing-grade Bombay HC convention (extracted from an actual filed Second Appeal pleading):
+**Pandoc + reference.docx + post-pandoc table fix (handled automatically by `save_draft_as_docx`).** The Drafter writes Markdown using the heading discipline below, saves `.md` via `save_artifact`, and converts it via `save_draft_as_docx` using the shipped `reference.docx` (pre-customised with locked Word styles matching the filing-grade MACT / Bombay HC convention) and automatic `fix_docx_tables.py` table-width locking:
 
 - **Body (Normal)** — TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
 - **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court / Forum / Tribunal header line and the case-number line
 - **Heading 2** — TNR 14pt **bold + UNDERLINED + centered + letter-spacing** — for spaced section headers (`F A C T S`, `G R O U N D S`, `P R A Y E R`, `I N D E X`, `S Y N O P S I S`, `L I S T   O F   A N N E X U R E S`, `V E R I F I C A T I O N`)
-- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`SUBSTANTIAL QUESTIONS OF LAW`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`WRIT PETITION UNDER ARTICLE 226 …`)
+- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`QUANTUM COMPUTATION`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`CLAIM PETITION UNDER SECTION 166 MV ACT 1988 …`)
 - **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`MOST RESPECTFULLY SHEWETH:`)
 - **Tables** — `tblLayout = fixed`; first row bold centered; cell margins locked
 
@@ -269,34 +269,16 @@ The Format agent pulls the State-specific schedule into `format-shell.md` so the
 | `### Heading 3` | Bold centered UNDERLINED | Unspaced section headers + statutory opening |
 | `#### Heading 4` | Bold left UNDERLINED | `#### MOST RESPECTFULLY SHEWETH:` |
 | Body paragraph | TNR 14pt justified 1.5 spacing 0.5cm first-line indent | Everything else |
-| `**Bold inline**` | Bold | Property descriptors / annexure markers / key terms inline within Facts narrative |
+| `**Bold inline**` | Bold | Statutory / exhibit / injury descriptors inline within Facts narrative |
 
 ### Bold-number paragraph convention
 
 Facts and Grounds paragraphs use **BOLD NUMBERS**: `**1.**`, `**2.**`, `**3.**` followed by a tab + body. Renders as the gold-standard pleading layout.
 
-### Two-step pandoc command (Step 2 is NON-NEGOTIABLE)
-
-```bash
-# Step 1 — pandoc → .docx with locked Word styles
-pandoc draft-v1.md -o draft-v1.docx \
-  --reference-doc="${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/reference.docx" \
-  --from=markdown+pipe_tables+raw_tex
-
-# Step 2 — force table column widths
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/fix_docx_tables.py" draft-v1.docx
-```
-
-Step 2 forces column widths on every table — 5-col (Sr.No / Annx / Particulars / Date / Pgs) = 8/8/60/14/10; 4-col = 10/10/65/15; 3-col = 10/75/15; 2-col Dates–Events = 18/82. Locks first-row bold + centered + vertically-centered cells. **Skipping the fix script reproduces the v0.2.0 Index-table defect (Sr.No / Annx columns stacking vertically).**
-
-Do NOT auto-generate a fresh reference.docx in the case folder. Use the shipped one or a `<case-folder>/reference.docx` override.
-
 ### Cover-page discipline
 
 INDEX, SYNOPSIS, LIST OF ANNEXURES each begin on a new page (`\newpage` in Markdown) and carry ONLY: forum header (`#`) + case-number line (`#`) + short cause-title (Petitioner short name `///VERSUS///` Respondent short name) + section header (`##`) + table + Counsel block. DO NOT repeat the full party address block on cover pages.
 
-### Pipeline-optionality (advocate-cost discipline)
+### Strict six-agent pipeline (mandatory)
 
-The full 6-agent pipeline (Reader → Format → Drafter → Verifier → Refiner → Overseer) is **NOT** mandatory. Only the first three stages are required to produce a filing-grade draft. Stages 4–6 are OPTIONAL QC layers the advocate explicitly invokes. Default exit point is here, after Drafter (~280K tokens). Full pipeline ~600K tokens — disproportionate for routine pleadings.
-
-When `draft-v1.docx` is written, the Drafter's job is complete. The advocate decides whether to invoke the QC stages.
+The full 6-agent pipeline (Reader → Format → Drafter → Verifier → Refiner → Overseer) is **mandatory**. Do **not** stop after Drafter (`draft-v1.docx`); proceed through Verifier, Refiner, and Overseer to produce `final-draft.docx`.

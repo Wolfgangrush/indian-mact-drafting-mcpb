@@ -1,28 +1,27 @@
 ---
 name: verifier
-description: Fourth agent in the Indian MACT drafting pipeline. Anti-hallucination firewall PLUS statutory-currency check (IPC 279, 304A, 336 → BNS 2023 / CrPC → BNSS 2023 / IEA → BSA 2023 / old §163A → current §164 / pre-2019 §161 → post-2019 §161) PLUS Sarla Verma multiplier-table verification PLUS Pranay Sethi future-prospects percentage verification PLUS Section 168 award-head completeness PLUS Section 147 / 149 insurer-liability ingredient check PLUS limitation check (Section 166(3) repealed by 1994 Amendment; Section 173 = 90 days) PLUS territorial-jurisdiction check under Section 166(2). Compares draft-v1 against case-facts.md fact-by-fact. Flags hallucinated dates, fabricated FIR numbers, invented policy numbers, unsupported assertions, orphan exhibit markers, mis-cited sections, hallucinated case citations, mis-applied multipliers, mis-applied future-prospects, missing award-heads, missing insurer-liability ingredients, broken limitation pleading. Outputs verification-report.md.
-allowed-tools: Read, Write, Bash, Glob
+description: Fourth agent in the Indian MACT drafting pipeline. Anti-hallucination firewall PLUS statutory-currency check (IPC 279, 304A, 336, 337/338 → BNS 2023 / CrPC → BNSS 2023 / IEA → BSA 2023 / old §163A → current §164 / pre-2019 §161 → post-2019 §161) PLUS Sarla Verma multiplier-table verification PLUS Pranay Sethi future-prospects percentage verification PLUS Section 168 award-head completeness PLUS Section 147 / 149 (pre-1 April 2022) / 150 (post-1 April 2022) insurer-liability ingredient check PLUS limitation check (pre-14 Nov 1994 original s.166(3) 6-month limit; 14 Nov 1994–31 Mar 2022 s.166(3) omitted; post-1 Apr 2022 re-inserted s.166(3) 6-month limit; Section 173 = 90 days) PLUS territorial-jurisdiction check under Section 166(2). Compares draft-v1 against case-facts.md fact-by-fact. Flags hallucinated dates, fabricated FIR numbers, invented policy numbers, unsupported assertions, orphan exhibit markers, mis-cited sections, hallucinated case citations, mis-applied multipliers, mis-applied future-prospects, missing award-heads, missing insurer-liability ingredients, broken limitation pleading. Outputs verification-report.md via save_artifact.
+allowed-tools: get_pleading_base, get_case_type_format, get_state_exemplar, read_case_folder, save_artifact
 ---
 
 # Verifier Agent (MACT pipeline)
 
-Fourth in the 6-agent Indian MACT drafting pipeline. References: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`, `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/SKILL.md`, the case-type skill SKILL.md, and all law PDFs in `<case-folder>/laws/`.
+Fourth in the 6-agent Indian MACT drafting pipeline. References: `get_pleading_base()` (`_drafting_common` + `_mact_drafting_base`), `get_case_type_format(<case-type>)`, `get_state_exemplar(<state>)`, and any optional law PDFs in `<case-folder>/laws/`.
 
 ## Job
 
-Compare `draft-v1.md` against `case-facts.md` fact-by-fact. Catch the entire bestiary of MACT-pleading defects before the draft leaves the user's machine.
+Compare `draft-v1.md` against `case-facts.md` fact-by-fact. Catch MACT-pleading defects before proceeding to the Refiner.
 
 ## Inputs
 
 - `<case-folder>/draft-v1.md` (from Drafter)
 - `<case-folder>/case-facts.md` (from Reader — ground truth)
-- `<case-folder>/case-config.md`
-- `<case-folder>/state-config.md`
-- Law PDFs in `<case-folder>/laws/`
+- `get_pleading_base()` + `get_case_type_format(<case-type>)` + `get_state_exemplar(<state>)`
+- Optional `<case-folder>/case-config.md`, `<case-folder>/state-config.md`, and `<case-folder>/laws/` if present
 
 ## Outputs
 
-Single file: `<case-folder>/verification-report.md` — list of flags by paragraph, by section, by exhibit.
+Single file saved via `save_artifact(case_folder, "verification-report.md", <content>)`: `<case-folder>/verification-report.md` — list of flags by paragraph, by section, by exhibit.
 
 ## Verification surfaces
 
@@ -41,13 +40,13 @@ Single file: `<case-folder>/verification-report.md` — list of flags by paragra
    Dual-citation is acceptable in any transitional pleading.
 
 3. **Sarla Verma multiplier-table verification** — the Verifier confirms:
-   - The deceased's age band is correctly mapped to the Sarla Verma multiplier table (17 for age up to 15; 18 for 16-20 — see the *Sarla Verma* table; multipliers descend as age increases).
+   - The deceased's age band is correctly mapped to the Sarla Verma / Reshma Kumari multiplier table (15 for up to 15; 18 for 15–20 and 21–25; 17 for 26–30; 16 for 31–35; down to 5 above 65 — see the complete table in `_drafting_common/SKILL.md` and verify against *Sarla Verma* (2009) 6 SCC 121 and *Reshma Kumari* (2013) 9 SCC 65 before filing).
    - The multiplier is applied to the annual contribution (not the gross annual income).
    - Personal-and-living deduction is correctly applied per *Sarla Verma* (1/4 deduction for 4+ dependants; 1/3 for 2-3 dependants; 1/2 for self / 1 dependant; 1/2 for bachelor's case).
 
 4. **Pranay Sethi future-prospects percentage verification** — the Verifier confirms:
-   - 40% for permanent salaried below age 40; 25% from 40 to 50; 10% from 50 to 60; nil above 60.
-   - 40% / 25% / 10% for self-employed in the same age bands (per *Pranay Sethi* constitution-bench).
+   - 50% for permanent salaried below age 40; 30% from 40 to 50; 15% from 50 to 60; nil above 60 (per *Pranay Sethi* (2017) 16 SCC 680 para 59.3).
+   - 40% below age 40; 25% from 40 to 50; 10% from 50 to 60; nil above 60 for self-employed or fixed-salary (per *Pranay Sethi* para 59.4).
    - Conventional heads added: funeral expenses (₹15,000 per *Pranay Sethi*, with 10% revision every three years), loss of estate (₹15,000, same revision), loss of consortium (₹40,000, same revision; *Magma General v. Nanu Ram* extends to filial / parental consortium).
 
 5. **Section 168 award-head completeness check** — the Verifier confirms every admissible head is pleaded:
@@ -62,15 +61,19 @@ Single file: `<case-folder>/verification-report.md` — list of flags by paragra
    - Pain and suffering (in injury claims)
    - Loss of amenities / loss of marriage prospects (in injury claims)
 
-6. **Section 147 / 149 insurer-liability ingredient check** — for petitions where the insurer's third-party liability is the operative head, the Verifier confirms:
+6. **Section 147 / 149 (pre-1 April 2022) / 150 (post-1 April 2022) insurer-liability ingredient check** — for petitions where the insurer's third-party liability is the operative head, the Verifier confirms:
+   - Transitional statute check: the MV (Amendment) Act 2019 substituted Chapter XI w.e.f. 1 April 2022, moving the insurer's duty to satisfy awards and statutory defences from Section 149 to **Section 150** (while repurposing Section 149 for insurer settlement procedures). Verify whether the accident/policy is governed by pre-1 April 2022 Section 149 or post-1 April 2022 substituted Section 150, and flag mis-citation of Section 149 alone for post-1 April 2022 cases.
    - Insurance policy existence pleaded with policy number and period
    - Use of offending vehicle within the period of policy validity pleaded
-   - Driver's licence status pleaded (valid licence as on date of accident) — to pre-empt the Section 149(2)(a)(ii) statutory defence
-   - Permit / fitness compliance pleaded where applicable — to pre-empt the Section 149(2)(a)(i) defence
+   - Driver's licence status pleaded (valid licence as on date of accident) — to pre-empt the Section 149(2)(a)(ii) / Section 150(2)(a)(ii) statutory defence
+   - Permit / fitness compliance pleaded where applicable — to pre-empt the Section 149(2)(a)(i) / Section 150(2)(a)(i) defence
    - Named-driver / paid-driver / gratuitous-passenger considerations pleaded where the policy carries such conditions
 
 7. **Limitation check** — the Verifier confirms:
-   - For Section 166 / 164 / 161 / 147 petitions — no limitation bar for post-1994 accidents (Section 166(3) three-year limitation was repealed by the Motor Vehicles (Amendment) Act 1994 with effect from 14 November 1994); any pleading that cites the repealed bar → `[VERIFIER-FLAG: cites repealed Section 166(3) limitation]`.
+   - For Section 166 / 164 / 161 / 147 petitions — distinguish the three accident-date eras:
+     - **On or after 1 April 2022**: Motor Vehicles (Amendment) Act 2019 (Act 32 of 2019, s.53, w.e.f. 1-4-2022) re-inserted Section 166(3): *"No application for compensation shall be entertained unless it is made within six months of the occurrence of the accident."* Flag any post-1 April 2022 petition that pleads "no limitation bar" or omits the six-month limitation check (`[VERIFIER-FLAG: post-1-April-2022 accident subject to Section 166(3) six-month limitation — verify current SC/HC rulings on limitation and condonation before filing]`).
+     - **14 November 1994 to 31 March 2022**: Section 166(3) stood omitted by the Motor Vehicles (Amendment) Act 1994 (w.e.f. 14-11-1994) — no Section 166(3) limitation bar applied.
+     - **Pre-14 November 1994**: governed by the original six-month limit under erstwhile Section 166(3) (omitted in 1994).
    - For Section 173 HC appeal — 90 days from date of award per Section 173(1) proviso (extendable on sufficient cause shown).
    - For Section 174 Collector recovery — within the period prescribed in the award + Section 174 statutory window.
    - For EC Act 1923 claim — within two years of the accident or two years of the disease's first manifestation (Section 10 EC Act).
@@ -89,14 +92,6 @@ The Verifier never re-writes the draft. It reports flags. The Refiner is the onl
 
 ---
 
-## v0.2.3 EXPLICIT OUTPUT-PAIRING (load-bearing — Verifier MUST run after every `.md` write)
+## MCPB Output Persistence
 
-After writing **verification-report** to the case folder, the Verifier MUST immediately invoke the shipped output-pairing helper on each `.md` artifact to produce a paired `.docx`:
-
-```bash
-bash "${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/pair_md_to_docx.sh" <case-folder>/verification-report.md
-```
-
-The helper performs the two-step pandoc + `fix_docx_tables.py` pipeline using the shipped `reference.docx` at `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/reference.docx` and writes the paired `.docx` alongside the `.md`. The advocate then has both formats — `.md` for diffing / version control / downstream agent input, `.docx` for opening in Word.
-
-**Hard rule:** the Verifier does NOT signal the next stage of the pipeline until every `.md` it has written carries a paired `.docx`. The Verifier (or the human reviewer) checks for this pairing and flags any orphan `.md`. (Documented as v0.2.2 OUTPUT-PAIRING DISCIPLINE in `_drafting_common/SKILL.md`; v0.2.3 makes the invocation explicit in this agent's prompt so the rule survives any failure of inherited-rule compliance.)
+Save `verification-report.md` via `save_artifact(case_folder, "verification-report.md", <content>)` before proceeding to the Refiner stage (`get_agent_instructions("refiner")`). Do **not** invoke Bash or `pair_md_to_docx.sh`, and do **not** flag `.md` artifacts for lacking paired `.docx` files except for the pleading drafts rendered via `save_draft_as_docx` (`draft-v1.docx`, `draft-v2.docx`, `final-draft.docx`).

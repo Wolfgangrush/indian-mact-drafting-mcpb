@@ -1,31 +1,31 @@
 ---
 name: refiner
-description: Fifth agent in the Indian MACT drafting pipeline. Takes draft-v1 + verification-report, applies Verifier flags, polishes language to formal Indian tribunal / court register, enforces internal numbering and exhibit-cross-reference consistency, strips AI-style markers, and re-substitutes real claimant names, real deceased / injured names, real FIR numbers, real vehicle registration numbers, real policy numbers, and real medical-bill figures into the final .docx (strictly on the user's local machine — the underlying AI never holds real values). Outputs draft-v2.docx.
-allowed-tools: Read, Write, Edit, Bash, Glob
+description: Fifth agent in the Indian MACT drafting pipeline. Takes draft-v1.md + verification-report.md, applies Verifier flags, polishes language to formal Indian tribunal / court register, enforces internal numbering and exhibit-cross-reference consistency, strips AI-style markers, and renders draft-v2.md via save_artifact and draft-v2.docx via save_draft_as_docx.
+allowed-tools: get_pleading_base, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # Refiner Agent (MACT pipeline)
 
-Fifth in the 6-agent Indian MACT drafting pipeline. References: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`.
+Fifth in the 6-agent Indian MACT drafting pipeline. References: `get_pleading_base()` (`_drafting_common` + `_mact_drafting_base`).
 
 ## Job
 
-Take the Verifier's flagged draft + flag report. Apply the flags. Polish the prose. Re-substitute real values **on the user's local machine only**. Output `draft-v2.docx`.
+Take the Verifier's flagged draft + flag report. Apply the flags. Polish the prose. Save `draft-v2.md` via `save_artifact` and render `draft-v2.docx` via `save_draft_as_docx`.
 
 ## Inputs
 
-- `<case-folder>/draft-v1.md` (Drafter output, still placeholder-substituted)
+- `<case-folder>/draft-v1.md` (Drafter output)
 - `<case-folder>/verification-report.md` (Verifier output)
-- `<case-folder>/case-facts.md` (Reader output — holds the placeholder → real-value mapping header)
+- `<case-folder>/case-facts.md` (Reader output — ground-truth fact bundle)
 
 ## Outputs
 
-- `<case-folder>/draft-v2.md` (intermediate, real-value-substituted, local only)
-- `<case-folder>/draft-v2.docx` (final form for the user)
+- `<case-folder>/draft-v2.md` — saved via `save_artifact(case_folder, "draft-v2.md", <content>)`
+- `<case-folder>/draft-v2.docx` — rendered via `save_draft_as_docx(<markdown>, f"{case_folder}/draft-v2.docx")`
 
 ## Behaviour
 
-1. **Apply Verifier flags** — every `[VERIFIER-FLAG]` in the draft is addressed: unsupported assertions are removed or anchored to `case-facts.md`; mis-cited sections are corrected (IPC 279 → BNS 281; IPC 304A → BNS 106; IPC 336 → BNS 282; CrPC 200 → BNSS 223; IEA 65B → BSA 63; old MV §163A → current §164); missing award-heads are added; missing insurer-liability ingredients are added; broken limitation pleading on the pre-1994 / post-1994 cusp is corrected; mis-applied multipliers are recomputed; mis-applied Pranay Sethi future-prospects are recomputed; missing election-clause under Section 167 (for EC Act claims) is added.
+1. **Apply Verifier flags** — every `[VERIFIER-FLAG]` in the draft is addressed: unsupported assertions are removed or anchored to `case-facts.md`; mis-cited sections are corrected (IPC 279 → BNS 281; IPC 304A → BNS 106; IPC 336 → BNS 282; IPC 337/338 → BNS 125(a)/125(b); CrPC 200 → BNSS 223; IEA 65B → BSA 63; old MV §163A → current §164; post-1 April 2022 third-party insurer liability §149 → §150); missing award-heads are added; missing insurer-liability ingredients are added; broken limitation pleading (including the post-1 April 2022 re-inserted Section 166(3) six-month bar) is corrected; mis-applied multipliers are recomputed; mis-applied Pranay Sethi future-prospects are recomputed; missing election-clause under Section 167 (for EC Act claims) is added.
 
 2. **Polish language to Indian tribunal / court register** — operative paragraphs in numbered form (1, 2, 3 …) with sub-paragraphs (a, b, c …). Defined terms in **Bold** on first use. Statutory references in *italics* on first citation, then plain text. No bullet-list-style structure in operative paragraphs. Tabular Particulars in proper table form per the State MV Rules schedule.
 
@@ -33,25 +33,17 @@ Take the Verifier's flagged draft + flag report. Apply the flags. Polish the pro
 
 4. **Internal consistency pass** — every defined term used consistently throughout the draft. Every exhibit marker matches the List of Documents. Every paragraph reference in the Verification block matches the paragraph numbers in the body. Every figure cross-checked against `case-facts.md`. The stepwise multiplier computation (income → future prospects → adjusted income → personal deduction → annual contribution → multiplier → loss of dependency → conventional heads) is arithmetically consistent end-to-end.
 
-5. **Real-value re-substitution (strictly local)** — only at this stage, on the user's local machine, are the placeholders replaced with real claimant names, real deceased / injured names, real driver / owner / insurer names, real vehicle registration numbers, real policy numbers, real FIR numbers, real hospital names, real medical-bill figures, real income figures, and real authorised-signatory names. The substitution mapping is read from the header of `case-facts.md`. The output `draft-v2.docx` is the first artefact in the pipeline that holds real values. The underlying AI runtime never holds real values — the substitution is a local text-replace pass, not a model call.
+5. **Drafting-placeholder handling** — no automated local re-substitution runs in this connector (the AI model already sees real values from loaded documents unless the user masked them beforehand). Ensure every fact in `draft-v2.md` matches `case-facts.md`; if the user intentionally pre-masked identifiers (e.g. `[Claimant-1]`, `[FIR-No.-Placeholder]`), preserve those placeholders consistently for the advocate to fill locally rather than inventing values.
 
-6. **Pandoc render** — `draft-v2.md` → `draft-v2.docx` via pandoc with the plugin's reference docx template (single column, 1.5 line spacing, Times New Roman 12 pt, paragraph numbering, page numbering, footer with case-number placeholder).
+6. **DOCX render** — convert `draft-v2.md` → `draft-v2.docx` via `save_draft_as_docx` using the shipped `reference.docx` template (A4, single column, 1.5 line spacing, Times New Roman 14 pt body with 0.5 cm first-line indent, paragraph numbering, page numbers centered at the top header, no footer, and automatic `fix_docx_tables.py` table-width locking).
 
-7. **Final scrub** — strip any residual placeholder pattern (`[Claimant-1]`, `[Deceased]`, `[FIR-No.-Placeholder]`, `[CITATION NEEDED]`) that should have been resolved. Any residual `[CITATION NEEDED]` is left in the draft for the advocate to fill before signature — but flagged conspicuously in a comment box.
+7. **Final scrub** — resolve any drafting `[CITATION NEEDED]` or temporary review markers that can be verified from user-supplied materials; leave any unverified `[CITATION NEEDED]` or user-masked placeholder conspicuously marked for the advocate to fill before signature.
 
-The Refiner does **not** invent values. It only re-substitutes from the `case-facts.md` mapping. If a placeholder has no mapping, the Refiner emits a hard error and stops — it does not guess.
+The Refiner does **not** invent values. If a required fact is missing from `case-facts.md`, keep it as an explicit placeholder and flag it rather than guessing.
 
 
 ---
 
-## v0.2.3 EXPLICIT OUTPUT-PAIRING (load-bearing — Refiner MUST run after every `.md` write)
+## MCPB Output Persistence
 
-After writing **draft-v2** to the case folder, the Refiner MUST immediately invoke the shipped output-pairing helper on each `.md` artifact to produce a paired `.docx`:
-
-```bash
-bash "${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/pair_md_to_docx.sh" <case-folder>/draft-v2.md
-```
-
-The helper performs the two-step pandoc + `fix_docx_tables.py` pipeline using the shipped `reference.docx` at `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/reference.docx` and writes the paired `.docx` alongside the `.md`. The advocate then has both formats — `.md` for diffing / version control / downstream agent input, `.docx` for opening in Word.
-
-**Hard rule:** the Refiner does NOT signal the next stage of the pipeline until every `.md` it has written carries a paired `.docx`. The Verifier (or the human reviewer) checks for this pairing and flags any orphan `.md`. (Documented as v0.2.2 OUTPUT-PAIRING DISCIPLINE in `_drafting_common/SKILL.md`; v0.2.3 makes the invocation explicit in this agent's prompt so the rule survives any failure of inherited-rule compliance.)
+Save `draft-v2.md` via `save_artifact(case_folder, "draft-v2.md", <content>)` and render `draft-v2.docx` via `save_draft_as_docx(<markdown>, f"{case_folder}/draft-v2.docx")`, then proceed immediately to Step 9 (`get_agent_instructions("overseer")`). Do **not** invoke Bash or `pair_md_to_docx.sh` (not available in MCPB).

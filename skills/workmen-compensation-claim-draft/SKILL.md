@@ -1,13 +1,12 @@
 ---
 name: workmen-compensation-claim-draft
 description: Draft a claim under the Employees' Compensation Act 1923 (formerly the Workmen's Compensation Act 1923, renamed by the Workmen's Compensation (Amendment) Act 2009) before the Commissioner under the said Act, for a workman / employee killed or injured in the course of employment in a motor-vehicle accident. Encodes the Section 4 (amount of compensation) framework, Schedule I (list of compensable injuries), Schedule III (occupational diseases), Schedule IV (multiplier-equivalent factors), Section 22 (procedure before the Commissioner), and the irrevocable election under Section 167 of the Motor Vehicles Act 1988 between the EC Act forum and the MACT forum. Auto-fires on "draft EC Act workmen compensation claim", "draft Employees' Compensation Act claim", "draft workman compensation MV accident", "draft Section 22 EC Act claim".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, list_states, get_state_exemplar, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # Employees' Compensation Act 1923 Claim Draft Skill (motor-vehicle context)
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends `_mact_drafting_base` and `_drafting_common` (both loaded via `get_pleading_base()`).
 
 ## Case-type metadata
 

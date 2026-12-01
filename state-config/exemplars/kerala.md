@@ -23,7 +23,7 @@ state_stamp_act: "Kerala Stamp Act 1959"
 state_revenue_recovery_act: "Kerala Revenue Recovery Act 1968"
 
 tabular_particulars_schedule: |
-  Kerala MACT Tabular Particulars block — to be verified against current Kerala MV Rules schedule and bench practice at Ernakulam / Thiruvananthapuram / Kozhikode / Kannur / Kollam MACT. Common 22-item base.
+  Fallback: Format falls back to the base 24-item Form 54 CMVR 1989 list in `_mact_drafting_base/SKILL.md` until a verbatim Kerala MV Rules schedule is contributed. Verify against current Kerala MV Rules schedule and bench practice at Ernakulam / Thiruvananthapuram / Kozhikode / Kannur / Kollam MACT before filing.
 
 vakalatnama_format: |
   Bar Council of Kerala standard vakalatnama

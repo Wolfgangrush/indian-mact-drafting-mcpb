@@ -24,7 +24,7 @@ state_stamp_act: "Indian Stamp Act 1899 as amended by Tamil Nadu"
 state_revenue_recovery_act: "Tamil Nadu Revenue Recovery Act 1864"
 
 tabular_particulars_schedule: |
-  Tamil Nadu MACT Tabular Particulars block — to be verified against current TN MV Rules schedule and bench practice at Chennai / Madurai / Coimbatore / Salem / Tiruchirappalli MACT. The Madras Civil Manual influences MACT format conventions. Common 22-item base; some Chennai-bench practitioners report a 24-item table.
+  Fallback: Format falls back to the base 24-item Form 54 CMVR 1989 list in `_mact_drafting_base/SKILL.md` until a verbatim TN MV Rules schedule is contributed. Verify against current TN MV Rules schedule and bench practice at Chennai / Madurai / Coimbatore / Salem / Tiruchirappalli MACT before filing. The Madras Civil Manual influences MACT format conventions.
 
 vakalatnama_format: |
   Bar Council of Tamil Nadu and Puducherry standard vakalatnama

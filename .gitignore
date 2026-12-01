@@ -26,6 +26,9 @@ server/main.py.bak-*
 inputs/
 *-bench-config-*/
 *-state-config-*/
+case-facts.md
+case-config.md
+state-config.md
 
 # Local-only secrets (defence in depth — no secrets expected here)
 .env

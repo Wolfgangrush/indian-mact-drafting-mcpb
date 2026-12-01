@@ -1,13 +1,12 @@
 ---
 name: mact-appeal-section-173-to-high-court-draft
-description: Draft an appeal to the High Court under Section 173 of the Motor Vehicles Act 1988 against an award of the Motor Accident Claims Tribunal. Encodes the 90-day limitation under Section 173(1) proviso, the Section 173(2) deposit requirement (₹25,000 or 50% of award, whichever is less, where the appellant is the insurer or the owner — verify current notification), the grounds framework (erroneous appreciation of negligence, mis-applied Sarla Verma multiplier, mis-applied Pranay Sethi future-prospects, wrongful deduction, contributory-negligence apportionment, limitation, jurisdiction), and the stay-of-award framework. Auto-fires on "draft Section 173 MV Act appeal", "draft MACT High Court appeal", "draft motor accident first appeal", "draft MV Act first appeal".
-allowed-tools: Read, Write, Edit, Bash, Glob
+description: Draft an appeal to the High Court under Section 173 of the Motor Vehicles Act 1988 against an award of the Motor Accident Claims Tribunal. Encodes the 90-day limitation under Section 173(1) proviso, the mandatory pre-deposit requirement under the first proviso to Section 173(1) (₹25,000 or 50% of the awarded amount, whichever is less, where the appellant is a person required to pay any amount under the award — verify current Act text), the Section 173(2) pecuniary appeal bar, the grounds framework (erroneous appreciation of negligence, mis-applied Sarla Verma multiplier, mis-applied Pranay Sethi future-prospects, wrongful deduction, contributory-negligence apportionment, limitation, jurisdiction), and the stay-of-award framework. Auto-fires on "draft Section 173 MV Act appeal", "draft MACT High Court appeal", "draft motor accident first appeal", "draft MV Act first appeal".
+allowed-tools: get_case_type_format, get_pleading_base, list_states, get_state_exemplar, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # MACT Section 173 High Court Appeal Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends `_mact_drafting_base` and `_drafting_common` (both loaded via `get_pleading_base()`).
 
 ## Case-type metadata
 
@@ -41,19 +40,21 @@ mandatory_exhibits:
   - copy_of_main_claim_petition_before_mact
   - copies_of_oral_evidence_recorded_before_mact
   - copies_of_documentary_evidence_filed_before_mact
-  - proof_of_section_173_2_deposit_where_appellant_is_insurer_or_owner
+  - proof_of_section_173_1_first_proviso_deposit_where_appellant_is_insurer_or_owner
 accompanying_applications:
   - "I.A. for stay of operation of the impugned Award pending disposal of appeal"
   - "I.A. for condonation of delay (where the appeal is beyond the 90-day limitation; sufficient cause to be pleaded)"
-  - "I.A. for waiver / reduction of the Section 173(2) deposit (where the appellant is the insurer or the owner and seeks reduction; verify current notification on whether reduction is available)"
+  - "I.A. for time / directions regarding the first proviso to Section 173(1) pre-deposit (verify against Section 173(1) first proviso whether any waiver or reduction is statutorily permissible before filing)"
   - "I.A. for urgent listing"
 court_fee: "Appeal court fee per the State Court-Fees Act applicable to High Court appeals. The Drafter computes and reflects."
 limitation_note: "90 days from the date of the impugned Award per Section 173(1) proviso. Extendable on sufficient cause shown (Section 5 of the Limitation Act 1963 applied to MV Act appeals via the saving clause)."
 ```
 
-## Section 173(2) deposit discipline
+## First proviso to Section 173(1) pre-deposit discipline (and Section 173(2) pecuniary bar)
 
-For an appeal by the insurer or by the owner, Section 173(2) requires deposit of ₹25,000 or 50% of the amount awarded, whichever is less. The deposit is a condition precedent. The Drafter computes the deposit from the impugned award amount, reflects deposit-particulars in the appeal memo (deposit-challan / receipt / proof), or files a separate application for reduction / waiver where the Insurer / Owner challenges the deposit as excessive in the facts.
+For an appeal by a person who is required to pay any amount in terms of the award (such as the insurer or the owner), the **first proviso to Section 173(1)** requires pre-deposit of ₹25,000 or 50% of the amount so awarded, whichever is less, in the manner directed by the High Court. The pre-deposit is a statutory condition precedent (advocate to verify against the MV Act 1988 whether any waiver or reduction is statutorily permissible before filing). The Drafter computes the deposit from the impugned award amount and reflects deposit-particulars in the appeal memo (deposit-challan / receipt / proof).
+
+Separately, **Section 173(2)** bars appeals against any award of a Claims Tribunal if the amount in dispute in the appeal is below the statutory pecuniary threshold prescribed in Section 173(2) (verify current threshold in the Act before filing).
 
 ## Cross-references
 

@@ -1,13 +1,12 @@
 ---
 name: compensation-recovery-collector-section-174-draft
 description: Draft an application before the Collector of the District for recovery of an unsatisfied MACT award as arrears of land revenue, under Section 174 of the Motor Vehicles Act 1988. Section 174 provides TWO modes for recovery of an unsatisfied award — (a) recovery as arrears of land revenue (Collector route, this skill), AND (b) execution as a decree of a civil court (Order 21 CPC route, see mact-claim-execution-application-draft). The Collector route is an administrative-recovery channel distinct from civil-court execution and is typically faster for cases where the judgment-debtor's assets are immovable or easily attachable through the revenue machinery. Auto-fires on "draft Section 174 Collector recovery", "draft MACT recovery as arrears land revenue", "draft Collector route motor accident award recovery".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, list_states, get_state_exemplar, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # Section 174 Collector-Route Recovery Application Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends `_mact_drafting_base` and `_drafting_common` (both loaded via `get_pleading_base()`).
 
 ## Case-type metadata
 

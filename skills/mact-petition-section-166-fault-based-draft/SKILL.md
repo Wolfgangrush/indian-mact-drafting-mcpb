@@ -1,13 +1,12 @@
 ---
 name: mact-petition-section-166-fault-based-draft
-description: Draft a fault-based Claim Petition before the Motor Accident Claims Tribunal under Section 166 of the Motor Vehicles Act 1988 (as amended 2019), claiming just and adequate compensation for death / personal injury / property damage caused by the rash and negligent use of a motor vehicle. Encodes the Section 165 Tribunal constitution, the Section 168 award structure, the Section 169 procedure, the Sarla Verma multiplier table (Sarla Verma v. DTC (2009) 6 SCC 121), the Pranay Sethi future-prospects + conventional-heads framework (National Insurance v. Pranay Sethi (2017) 16 SCC 680, constitution bench), the Magma General v. Nanu Ram (2018) 18 SCC 130 filial-consortium extension, the territorial-jurisdiction rule under Section 166(2), and the note that the Section 166(3) three-year limitation was repealed by the Motor Vehicles (Amendment) Act 1994 with effect from 14 November 1994. Auto-fires on "draft MACT 166 petition", "draft Section 166 MV Act claim", "draft fault-based motor accident claim", and similar trigger phrases.
-allowed-tools: Read, Write, Edit, Bash, Glob
+description: Draft a fault-based Claim Petition before the Motor Accident Claims Tribunal under Section 166 of the Motor Vehicles Act 1988 (as amended 2019), claiming just and adequate compensation for death / personal injury / property damage caused by the rash and negligent use of a motor vehicle. Encodes the Section 165 Tribunal constitution, the Section 168 award structure, the Section 169 procedure, the Sarla Verma multiplier table (Sarla Verma v. DTC (2009) 6 SCC 121), the Pranay Sethi future-prospects + conventional-heads framework (National Insurance v. Pranay Sethi (2017) 16 SCC 680, constitution bench), the Magma General v. Nanu Ram (2018) 18 SCC 130 filial-consortium extension, the territorial-jurisdiction rule under Section 166(2), and the three-era Section 166(3) limitation framework (including the six-month limitation re-inserted by Act 32 of 2019 w.e.f. 1 April 2022). Auto-fires on "draft MACT 166 petition", "draft Section 166 MV Act claim", "draft fault-based motor accident claim", and similar trigger phrases.
+allowed-tools: get_case_type_format, get_pleading_base, list_states, get_state_exemplar, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # MACT Section 166 Fault-Based Claim Petition Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends `_mact_drafting_base` and `_drafting_common` (both loaded via `get_pleading_base()`).
 
 ## Case-type metadata
 
@@ -52,7 +51,7 @@ accompanying_applications:
   - "I.A. for substituted service on the absconding driver (where the driver has fled the jurisdiction)"
   - "I.A. for appointment of natural guardian of minor Claimants"
 court_fee: "Per the State Court-Fees Act — pull the applicable Article from state-config.md. Many States grant total exemption or a nominal slab for MACT petitions. The Drafter computes the fee from `case-config.md` and reflects it in the petition memo."
-limitation_note: "Section 166(3) three-year limitation REPEALED by the Motor Vehicles (Amendment) Act 1994 with effect from 14 November 1994 — NO limitation bar for post-1994 accidents. For pre-1994 accidents, the repealed three-year bar applied and a condonation-of-delay application may be required."
+limitation_note: "Distinguish accident-date eras: (1) On or after 1 April 2022: Motor Vehicles (Amendment) Act, 2019 (Act 32 of 2019, s.53, w.e.f. 1-4-2022) re-inserted Section 166(3): 'No application for compensation shall be entertained unless it is made within six months of the occurrence of the accident' — verify current Supreme Court / High Court rulings on limitation and condonation before filing; (2) 14 November 1994 to 31 March 2022: Section 166(3) stood omitted by the 1994 Amendment; (3) Pre-14 November 1994: original six-month limit applied."
 ```
 
 ## Section 166(2) territorial-jurisdiction note

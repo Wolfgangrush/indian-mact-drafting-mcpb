@@ -23,7 +23,7 @@ state_stamp_act: "Indian Stamp Act 1899 as amended by Uttar Pradesh"
 state_revenue_recovery_act: "Uttar Pradesh Zamindari Abolition and Land Reforms Act 1950 + Revenue Recovery framework"
 
 tabular_particulars_schedule: |
-  Uttar Pradesh MACT Tabular Particulars block — to be verified against current UP MV Rules 1998 schedule and bench practice at Lucknow / Kanpur / Allahabad / Varanasi / Agra / Meerut MACT. UP MACTs operate in significant volume (UP being India's most populous State) — bench practice is well-developed. Common 22-item base; some UP MACTs use a 24-item extended table.
+  Fallback: Format falls back to the base 24-item Form 54 CMVR 1989 list in `_mact_drafting_base/SKILL.md` until a verbatim UP MV Rules 1998 schedule is contributed. Verify against current UP MV Rules 1998 schedule and bench practice at Lucknow / Kanpur / Allahabad / Varanasi / Agra / Meerut MACT before filing.
 
 vakalatnama_format: |
   Bar Council of Uttar Pradesh standard vakalatnama

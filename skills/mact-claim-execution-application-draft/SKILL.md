@@ -1,13 +1,12 @@
 ---
 name: mact-claim-execution-application-draft
 description: Draft an execution application for an unsatisfied MACT award. The award of the Motor Accident Claims Tribunal is enforceable as a decree of a civil court under Section 174 of the Motor Vehicles Act 1988 read with Order 21 of the Code of Civil Procedure 1908. Encodes the modes of execution (attachment of vehicle, attachment of bank account, attachment of immovable property, arrest where applicable), the insurer-side payment route under IRDAI regulations, and the cross-reference to Section 174 Collector recovery as an alternative. Auto-fires on "draft MACT execution application", "draft execution of motor accident award", "draft MACT award enforcement", "draft Order 21 CPC MACT".
-allowed-tools: Read, Write, Edit, Bash, Glob
+allowed-tools: get_case_type_format, get_pleading_base, list_states, get_state_exemplar, read_case_folder, save_artifact, save_draft_as_docx
 ---
 
 # MACT Award Execution Application Draft Skill
 
-Extends: `${CLAUDE_PLUGIN_ROOT}/skills/_mact_drafting_base/SKILL.md`
-Common rules: `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
+Extends `_mact_drafting_base` and `_drafting_common` (both loaded via `get_pleading_base()`).
 
 ## Case-type metadata
 
@@ -44,7 +43,7 @@ limitation_note: "12 years from the date of the decree (Article 136 of the Sched
 
 ## Insurer-side payment route
 
-For insurer-side awards, the Insurance Regulatory and Development Authority of India (IRDAI) regulations operationalise the insurer's payment to the Claimant. Where the Insurer accepts the award, payment is typically by way of demand draft / bank transfer through the Tribunal. Where the Insurer disputes the award, the Insurer files Section 173 appeal and (where ordered) deposits the Section 173(2) amount; the un-deposited / un-disputed balance is recoverable in execution.
+For insurer-side awards, the Insurance Regulatory and Development Authority of India (IRDAI) regulations operationalise the insurer's payment to the Claimant. Where the Insurer accepts the award, payment is typically by way of demand draft / bank transfer through the Tribunal. Where the Insurer disputes the award, the Insurer files Section 173 appeal and (where required) makes the pre-deposit under the first proviso to Section 173(1); the un-deposited / un-disputed balance is recoverable in execution.
 
 ## Cross-reference to Section 174 Collector recovery
 

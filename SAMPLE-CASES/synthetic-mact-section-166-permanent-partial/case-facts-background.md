@@ -38,12 +38,12 @@ All party names, registration numbers, FIR / policy / certificate numbers, monet
 - **Forum:** Motor Accident Claims Tribunal (MACT), [District-X], Maharashtra.
 - **Case type:** `mact-petition-section-166-fault-based`.
 - **State:** Maharashtra (state exemplar applies for Court-fee and forum nomenclature).
-- **Limitation:** No limit (Section 166(3) MV Act post-2019 amendment removed the 6-month limit).
+- **Limitation:** Section 166(3) MV Act (re-inserted by Motor Vehicles (Amendment) Act 2019, s.53, w.e.f. 1 April 2022) prescribes a six-month limitation: *"No application for compensation shall be entertained unless it is made within six months of the occurrence of the accident."* For the accident dated 12 September 2025, the six-month window runs to 12 March 2026 (verify current Supreme Court / High Court rulings on limitation and condonation before filing).
 
 ## Quantum framework (Drafter applies)
 
 - **Sarla Verma v. DTC (2009) 6 SCC 121** — multiplier table by age.
-- **National Insurance Co. v. Pranay Sethi (2017) 16 SCC 680** — future-prospects: +50% for permanent salaried under 40; +25% for 40–50; +10% for 50–60.
+- **National Insurance Co. v. Pranay Sethi (2017) 16 SCC 680** — future-prospects: +50% for permanent salaried under 40; +30% for 40–50; +15% for 50–60 (and +40% / +25% / +10% for self-employed / fixed salary) per paras 59.3–59.4.
 - **Conventional heads** — loss of consortium, loss of love and affection, funeral expenses (revised quantum per Pranay Sethi).
 - **Multiplier at age 32:** 16 (per Sarla Verma table).
 - **Annual income:** Rs. [Gross-Salary-Placeholder]/- × 12 = Rs. [Annual-Income-Placeholder]/-.
