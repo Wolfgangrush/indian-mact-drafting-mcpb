@@ -123,7 +123,6 @@ ACRONYM_TO_CASE_TYPE: dict[str, str] = {
     "M.F.A.": "mact-appeal-section-173-to-high-court",
     "MFA": "mact-appeal-section-173-to-high-court",
     "C.M.A.": "mact-appeal-section-173-to-high-court",
-    "C.M.A.": "mact-appeal-section-173-to-high-court",
     "F.A.F.O.": "mact-appeal-section-173-to-high-court",
     "FAFO": "mact-appeal-section-173-to-high-court",
     "F.M.A.": "mact-appeal-section-173-to-high-court",
